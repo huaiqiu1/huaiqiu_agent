@@ -1,0 +1,15 @@
+<input id="q"><button onclick="send()">问</button>
+<pre id="o"></pre>
+
+<script>
+async function send(){
+ let q=document.getElementById("q").value;
+ let res=await fetch("http://127.0.0.1:8000/chat",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({message:q,session_id:"1"})
+ });
+ let d=await res.json();
+ document.getElementById("o").innerText=JSON.stringify(d,null,2);
+}
+</script>
